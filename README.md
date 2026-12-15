@@ -3,6 +3,10 @@
 </p>
 
 <p align="center">
+  <a href="https://nsuchaud.github.io/nsuchaud/"><img src="contrib.svg" alt="Contributions GitHub de nsuchaud sur les 12 derniers mois" width="100%"></a>
+</p>
+
+<p align="center">
   <a href="https://nsuchaud.github.io/nsuchaud/"><b>▶ Version interactive</b></a> ·
   <a href="https://www.wenvision.com">wenvision.com</a> ·
   <a href="https://nsuchaud.medium.com">Medium</a> ·
