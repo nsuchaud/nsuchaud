@@ -78,6 +78,40 @@
 
   footer{padding:60px 0 40px;color:var(--muted);font-size:13px;font-family:var(--mono);text-align:center}
 
+
+  /* contributions */
+  .contrib{margin-top:34px;background:rgba(21,25,34,.75);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:16px;padding:20px 22px;max-width:100%}
+  .contrib-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+  .contrib-title{font-family:var(--mono);font-size:13px;color:var(--muted)}
+  .contrib-title b{color:var(--text);font-weight:600}
+  .tabs{display:flex;gap:6px}
+  .tabs button{font-family:var(--mono);font-size:12px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--muted);cursor:pointer;transition:.2s}
+  .tabs button:hover{color:var(--text);border-color:#3a4254}
+  .tabs button.on{background:var(--accent);border-color:var(--accent);color:#14100e}
+  .gridwrap{overflow-x:auto;padding-bottom:4px}
+  .months{display:grid;grid-auto-flow:column;grid-auto-columns:11px;gap:3px;font-family:var(--mono);font-size:10px;color:var(--muted);margin-left:26px;height:14px;white-space:nowrap;width:max-content}
+  .cal{display:flex;gap:6px}
+  .days{display:grid;grid-template-rows:repeat(7,11px);gap:3px;font-family:var(--mono);font-size:9px;color:var(--muted);width:20px}
+  .weeks{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,11px);grid-auto-columns:11px;gap:3px;position:relative}
+  .c{width:11px;height:11px;border-radius:3px;background:#1b202b;transition:transform .15s,box-shadow .2s,background .3s;cursor:pointer;opacity:0;transform:scale(.3)}
+  .c.show{opacity:1;transform:scale(1);transition:opacity .4s,transform .4s cubic-bezier(.3,1.6,.5,1),box-shadow .2s,background .3s}
+  .c.near{background:#262d3b}
+  .c.l1{background:#5a3524}.c.l2{background:#8a4a2e}.c.l3{background:#c2643c}.c.l4{background:#e07a4f}
+  .c.l1,.c.l2,.c.l3,.c.l4{box-shadow:0 0 10px rgba(224,122,79,.45)}
+  .c:hover{transform:scale(1.6)!important;z-index:2;outline:1px solid var(--text)}
+  .c.sel{outline:2px solid var(--accent2);outline-offset:1px}
+  .c.active.pulse{animation:cp 2.4s ease-in-out infinite}
+  @keyframes cp{0%,100%{box-shadow:0 0 6px rgba(224,122,79,.3)}50%{box-shadow:0 0 16px rgba(224,122,79,.9)}}
+  .ctip{position:fixed;pointer-events:none;z-index:20;background:#e8eaf0;color:#0d0f14;font-family:var(--mono);font-size:12px;padding:6px 9px;border-radius:6px;white-space:nowrap;opacity:0;transform:translate(-50%,-130%);transition:opacity .12s}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+  .stat{border-left:2px solid var(--line);padding:2px 0 2px 12px}
+  .stat strong{display:block;font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums}
+  .stat span{font-family:var(--mono);font-size:11px;color:var(--muted)}
+  .legend{display:flex;align-items:center;gap:4px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+  .legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
+  .cmsg{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:10px;min-height:1.4em}
+  @media (max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+
   .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.cursor{animation:none}}
@@ -96,6 +130,30 @@
       <a class="btn" href="https://www.linkedin.com/in/nsuchaud">LinkedIn</a>
       <a class="btn" href="https://github.com/nsuchaud">@nsuchaud</a>
     </div>
+    <div class="contrib" id="contrib">
+      <div class="contrib-head">
+        <div class="contrib-title">git log · <b id="cTotal">…</b> contributions sur <a href="https://github.com/nsuchaud">github.com/nsuchaud</a></div>
+        <div class="tabs" id="cTabs"></div>
+      </div>
+      <div class="gridwrap">
+        <div class="months" id="cMonths"></div>
+        <div class="cal">
+          <div class="days"><span></span><span>lun</span><span></span><span>mer</span><span></span><span>ven</span><span></span></div>
+          <div class="weeks" id="cWeeks"></div>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong id="sDays">–</strong><span>jours actifs</span></div>
+        <div class="stat"><strong id="sBest">–</strong><span>meilleur jour</span></div>
+        <div class="stat"><strong id="sStreak">–</strong><span>plus longue série</span></div>
+        <div class="stat"><strong id="sLast">–</strong><span>dernière contribution</span></div>
+      </div>
+      <div class="contrib-head" style="margin:12px 0 0">
+        <div class="cmsg" id="cMsg">Survolez une case, cliquez pour la sélectionner.</div>
+        <div class="legend">moins <i style="background:#1b202b"></i><i style="background:#5a3524"></i><i style="background:#8a4a2e"></i><i style="background:#c2643c"></i><i style="background:#e07a4f"></i> plus</div>
+      </div>
+    </div>
+    <div class="ctip" id="cTip"></div>
     <div class="hint">↳ bougez la souris : les points se relient au curseur</div>
   </header>
 
@@ -235,6 +293,98 @@ input.addEventListener("keydown",e=>{
   else if(e.key==="ArrowDown"){hi=Math.min(hist.length,hi+1);input.value=hist[hi]||"";}
 });
 document.getElementById("term").addEventListener("click",()=>input.focus());
+
+
+/* ---------- contributions ---------- */
+(function(){
+  const USER="nsuchaud", API="https://github-contributions-api.jogruber.de/v4/";
+  const weeksEl=document.getElementById("cWeeks"), monthsEl=document.getElementById("cMonths"),
+        tip=document.getElementById("cTip"), msg=document.getElementById("cMsg"), tabs=document.getElementById("cTabs");
+  const MOIS=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+  const fmt=d=>new Date(d+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  const short=d=>new Date(d+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"});
+  const cache={}; let cells=[];
+
+  function counter(el,to){
+    if(typeof to!=="number"){el.textContent=to;return;}
+    const t0=performance.now();
+    (function f(t){const k=Math.min(1,(t-t0)/700);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f);})(t0);
+  }
+
+  function render(list,label){
+    weeksEl.innerHTML="";monthsEl.innerHTML="";cells=[];
+    if(!list.length)return;
+    // pad so the first column starts on Sunday (like GitHub)
+    const first=new Date(list[0].date+"T12:00:00").getDay();
+    for(let i=0;i<first;i++){const e=document.createElement("div");e.style.visibility="hidden";weeksEl.appendChild(e);}
+    let lastMonth=-1;
+    list.forEach((d,i)=>{
+      const c=document.createElement("div");
+      c.className="c"+(d.level?" l"+d.level+" active":"");
+      c.dataset.i=i;
+      const col=Math.floor((i+first)/7);
+      c.style.transitionDelay=(col*12+((i+first)%7)*8)+"ms";
+      weeksEl.appendChild(c);cells.push({el:c,d,col,row:(i+first)%7});
+      const m=new Date(d.date+"T12:00:00").getMonth();
+      if(m!==lastMonth){
+        const prev=monthsEl.lastElementChild;
+        if(prev&&col-(+prev.dataset.col)<3)prev.remove();
+        const sp=document.createElement("span");sp.textContent=MOIS[m];sp.dataset.col=col;sp.style.gridColumn=(col+1);monthsEl.appendChild(sp);lastMonth=m;
+      }
+    });
+    const wrap=weeksEl.closest(".gridwrap");wrap.scrollLeft=wrap.scrollWidth;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>cells.forEach(x=>x.el.classList.add("show"))));
+    setTimeout(()=>cells.forEach(x=>{x.el.style.transitionDelay="0ms";if(x.d.level)x.el.classList.add("pulse");}),1400);
+
+    // stats
+    const active=list.filter(d=>d.count>0);
+    const total=list.reduce((a,d)=>a+d.count,0);
+    let best=active.reduce((a,d)=>d.count>(a?a.count:0)?d:a,null);
+    let streak=0,cur=0;list.forEach(d=>{cur=d.count?cur+1:0;streak=Math.max(streak,cur);});
+    counter(document.getElementById("cTotal"),total);
+    counter(document.getElementById("sDays"),active.length);
+    counter(document.getElementById("sStreak"),streak);
+    document.getElementById("sBest").textContent=best?best.count+" le "+short(best.date):"–";
+    document.getElementById("sLast").textContent=active.length?short(active[active.length-1].date):"–";
+    msg.textContent=label+" · survolez une case, cliquez pour la sélectionner.";
+  }
+
+  // hover / proximity / click
+  weeksEl.addEventListener("mousemove",e=>{
+    const t=e.target.closest(".c");
+    if(t&&t.dataset.i){
+      const d=cells[t.dataset.i].d;
+      tip.textContent=(d.count?d.count+" contribution"+(d.count>1?"s":""):"Aucune contribution")+" · "+short(d.date);
+      tip.style.left=e.clientX+"px";tip.style.top=e.clientY+"px";tip.style.opacity=1;
+      const cc=cells[t.dataset.i];
+      cells.forEach(x=>x.el.classList.toggle("near",!x.d.level&&Math.abs(x.col-cc.col)<=2&&Math.abs(x.row-cc.row)<=2));
+    }
+  });
+  weeksEl.addEventListener("mouseleave",()=>{tip.style.opacity=0;cells.forEach(x=>x.el.classList.remove("near"));});
+  weeksEl.addEventListener("click",e=>{
+    const t=e.target.closest(".c");if(!t||!t.dataset.i)return;
+    cells.forEach(x=>x.el.classList.remove("sel"));t.classList.add("sel");
+    const d=cells[t.dataset.i].d;
+    msg.textContent=d.count?`${fmt(d.date)} : ${d.count} contribution${d.count>1?"s":""} poussée${d.count>1?"s":""}.`:`${fmt(d.date)} : rien de poussé ce jour-là.`;
+  });
+
+  async function load(key,label){
+    tabs.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.k===key));
+    try{
+      if(!cache[key]){const r=await fetch(API+USER+"?y="+key);if(!r.ok)throw 0;cache[key]=await r.json();}
+      render(cache[key].contributions,label);
+    }catch(_){
+      document.getElementById("cTotal").textContent="?";
+      msg.innerHTML='Données indisponibles pour le moment. <a href="https://github.com/'+USER+'">Voir le profil GitHub</a>.';
+    }
+  }
+
+  const y=new Date().getFullYear();
+  [["last","12 derniers mois"],[String(y),String(y)],[String(y-1),String(y-1)]].forEach(([k,l],i)=>{
+    const b=document.createElement("button");b.textContent=l;b.dataset.k=k;b.onclick=()=>load(k,l);tabs.appendChild(b);
+  });
+  load("last","12 derniers mois");
+})();
 
 /* ---------- reveal on scroll ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.15});
