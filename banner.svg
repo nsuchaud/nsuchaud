@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="220" viewBox="0 0 900 220" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+  <style>
+    .n{fill:#e8eaf0;opacity:.55}
+    .l{stroke:#6ea8fe;stroke-width:1;opacity:.25}
+    .pulse{animation:p 3s ease-in-out infinite}
+    .d2{animation-delay:1s}.d3{animation-delay:2s}
+    @keyframes p{0%,100%{fill:#e8eaf0;r:2.5}50%{fill:#e07a4f;r:5}}
+    .flow{stroke:#e07a4f;stroke-width:1.5;stroke-dasharray:6 200;animation:f 4s linear infinite}
+    @keyframes f{to{stroke-dashoffset:-206}}
+    .t{animation:in 1.2s ease-out both}
+    .t2{animation:in 1.2s .4s ease-out both}
+    @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+    .cur{animation:b 1s steps(1) infinite}
+    @keyframes b{50%{opacity:0}}
+  </style>
+  <rect width="900" height="220" rx="16" fill="#0d0f14"/>
+  <!-- network -->
+  <g>
+    <line class="l" x1="600" y1="40" x2="690" y2="90"/><line class="l" x1="690" y1="90" x2="800" y2="55"/>
+    <line class="l" x1="690" y1="90" x2="720" y2="170"/><line class="l" x1="720" y1="170" x2="840" y2="150"/>
+    <line class="l" x1="800" y1="55" x2="840" y2="150"/><line class="l" x1="600" y1="40" x2="620" y2="140"/>
+    <line class="l" x1="620" y1="140" x2="720" y2="170"/><line class="l" x1="620" y1="140" x2="690" y2="90"/>
+    <path class="flow" d="M600 40 L690 90 L800 55 L840 150 L720 170 L620 140 L600 40"/>
+    <circle class="n pulse" cx="600" cy="40" r="2.5"/><circle class="n pulse d2" cx="690" cy="90" r="2.5"/>
+    <circle class="n pulse d3" cx="800" cy="55" r="2.5"/><circle class="n pulse" cx="720" cy="170" r="2.5"/>
+    <circle class="n pulse d2" cx="840" cy="150" r="2.5"/><circle class="n pulse d3" cx="620" cy="140" r="2.5"/>
+  </g>
+  <text class="t" x="48" y="62" font-family="Menlo, Consolas, monospace" font-size="13" letter-spacing="1.5" fill="#e07a4f">&gt; WENVISION · DATA &amp; IA · PRODUIT</text>
+  <text class="t" x="46" y="122" font-size="50" font-weight="700" fill="#e8eaf0">Nicolas Suchaud</text>
+  <text class="t2" x="48" y="164" font-size="19" fill="#8a93a6">Stratégie Data &amp; IA, produit et agents IA<tspan class="cur" fill="#e07a4f"> ▍</tspan></text>
+</svg>

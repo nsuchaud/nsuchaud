@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nicolas Suchaud · Data, IA et produit</title>
+<meta name="description" content="Nicolas Suchaud, WEnvision : stratégie Data &amp; IA, product management, agents IA et formation.">
+<style>
+  :root{
+    --bg:#0d0f14; --panel:#151922; --line:#252b38; --text:#e8eaf0; --muted:#8a93a6;
+    --accent:#e07a4f; --accent2:#6ea8fe;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;overflow-x:hidden}
+  a{color:inherit}
+  canvas#net{position:fixed;inset:0;z-index:0;pointer-events:none}
+  main{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:0 24px}
+
+  /* hero */
+  .hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;gap:22px}
+  .tag{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.08em}
+  h1{font-size:clamp(40px,7vw,76px);line-height:1.05;font-weight:700;letter-spacing:-.02em}
+  .role{font-size:clamp(20px,3vw,28px);color:var(--muted);min-height:1.6em}
+  .role b{color:var(--text);font-weight:600}
+  .cursor{display:inline-block;width:2px;height:1em;background:var(--accent);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+  .btn{font-family:var(--mono);font-size:14px;padding:10px 18px;border:1px solid var(--line);border-radius:8px;text-decoration:none;background:rgba(21,25,34,.7);transition:.2s}
+  .btn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#14100e}
+  .btn.primary:hover{color:#14100e;filter:brightness(1.1)}
+  .hint{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:30px}
+
+  section{padding:80px 0}
+  h2{font-family:var(--mono);font-size:14px;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:28px}
+  h2::before{content:"// "}
+
+  /* projects */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+  .card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;text-decoration:none;overflow:hidden;transition:transform .2s,border-color .2s}
+  .card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(224,122,79,.15),transparent 40%);opacity:0;transition:opacity .3s}
+  .card:hover{border-color:#3a4254;transform:translateY(-3px)}
+  .card:hover::before{opacity:1}
+  .card h3{font-size:19px;margin-bottom:6px;position:relative}
+  .card p{color:var(--muted);font-size:15px;position:relative}
+  .card .meta{font-family:var(--mono);font-size:12px;color:var(--accent2);margin-top:16px;position:relative}
+
+  /* filters / skills */
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{font-family:var(--mono);font-size:13px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);cursor:pointer;user-select:none;transition:.2s}
+  .chip:hover{border-color:var(--accent2)}
+  .chip.on{background:var(--accent2);color:#0d0f14;border-color:var(--accent2)}
+  .explain{margin-top:20px;min-height:3.2em;color:var(--muted);font-size:16px;max-width:680px}
+
+  /* writing */
+  .writing{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+  .writing a{display:block;padding:22px;border-left:2px solid var(--line);text-decoration:none;transition:.2s}
+  .writing a:hover{border-left-color:var(--accent);background:rgba(224,122,79,.05)}
+  .writing strong{display:block;font-size:18px}
+  .writing span{color:var(--muted);font-size:14px}
+
+  /* terminal */
+  .term{background:#0a0c10;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-family:var(--mono);font-size:14px}
+  .term-bar{display:flex;gap:7px;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--panel)}
+  .term-bar i{width:11px;height:11px;border-radius:50%;background:#3a4254}
+  .term-bar i:nth-child(1){background:#ff5f57}.term-bar i:nth-child(2){background:#febc2e}.term-bar i:nth-child(3){background:#28c840}
+  .term-body{padding:18px;height:300px;overflow-y:auto}
+  .term-body .out{color:var(--muted);white-space:pre-wrap;margin-bottom:6px}
+  .term-body .cmd{color:var(--text)}
+  .term-body .cmd::before{content:"nicolas@github ~ % ";color:var(--accent)}
+  .term-body a{color:var(--accent2)}
+  .term-in{display:flex;align-items:center}
+  .term-in label{color:var(--accent);white-space:nowrap}
+  .term-in input{flex:1;background:none;border:0;outline:0;color:var(--text);font:inherit;margin-left:8px;caret-color:var(--accent)}
+
+  footer{padding:60px 0 40px;color:var(--muted);font-size:13px;font-family:var(--mono);text-align:center}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.cursor{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<main>
+  <header class="hero">
+    <div class="tag">&gt; WENVISION · DATA &amp; IA · PRODUIT</div>
+    <h1>Nicolas<br>Suchaud</h1>
+    <div class="role"><b id="typed"></b><span class="cursor"></span></div>
+    <div class="cta">
+      <a class="btn primary" href="#projets">Voir les projets</a>
+      <a class="btn" href="#terminal">Ouvrir le terminal</a>
+      <a class="btn" href="https://www.linkedin.com/in/nsuchaud">LinkedIn</a>
+      <a class="btn" href="https://github.com/nsuchaud">@nsuchaud</a>
+    </div>
+    <div class="hint">↳ bougez la souris : les points se relient au curseur</div>
+  </header>
+
+  <section id="projets" class="reveal">
+    <h2>Projets</h2>
+    <div class="grid">
+      <a class="card" href="https://github.com/nsuchaud/linkedin-agent">
+        <h3>linkedin-agent</h3>
+        <p>Une application web qui part d'une URL, en tire une fiche de veille, puis rédige un post LinkedIn dans le ton choisi.</p>
+        <div class="meta">Python · FastAPI · React · OpenAI</div>
+      </a>
+    </div>
+  </section>
+
+  <section id="sujets" class="reveal">
+    <h2>Ce sur quoi je travaille</h2>
+    <div class="chips" id="chips"></div>
+    <p class="explain" id="explain">Cliquez sur un sujet.</p>
+  </section>
+
+  <section id="ecrits" class="reveal">
+    <h2>J'écris</h2>
+    <div class="writing">
+      <a href="https://www.wenvision.com"><strong>wenvision.com</strong><span>Agents IA, produit et organisation, en français</span></a>
+      <a href="https://nsuchaud.medium.com"><strong>Medium</strong><span>Product management et agents GenAI, surtout en anglais</span></a>
+      <a href="https://www.linkedin.com/in/nsuchaud"><strong>LinkedIn</strong><span>Posts et newsletter « Hors Bruit » sur la transformation IA</span></a>
+    </div>
+  </section>
+
+  <section id="terminal" class="reveal">
+    <h2>Terminal</h2>
+    <div class="term" id="term">
+      <div class="term-bar"><i></i><i></i><i></i></div>
+      <div class="term-body" id="termBody">
+        <div class="out">Bienvenue. Tapez <span style="color:var(--text)">help</span> pour voir les commandes.</div>
+        <div class="term-in"><label for="termInput">nicolas@github ~ %</label><input id="termInput" autocomplete="off" spellcheck="false" aria-label="Commande"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Page réalisée avec Claude Code · hébergée sur GitHub Pages</footer>
+</main>
+
+<script>
+/* ---------- typed roles ---------- */
+const roles = ["Stratégie Data & IA chez WEnvision.","Plus de 10 ans entre data, IA et produit.","Je prototype des agents IA.","Je forme les équipes à l'IA générative.","J'écris sur ce que les agents changent dans les organisations."];
+const typed = document.getElementById("typed");
+let ri=0, ci=0, del=false;
+(function tick(){
+  const r = roles[ri];
+  typed.textContent = r.slice(0, ci);
+  if(!del && ci<r.length){ci++; setTimeout(tick,45);}
+  else if(!del){del=true; setTimeout(tick,1800);}
+  else if(ci>0){ci--; setTimeout(tick,22);}
+  else {del=false; ri=(ri+1)%roles.length; setTimeout(tick,300);}
+})();
+
+/* ---------- network canvas ---------- */
+const cv=document.getElementById("net"), cx=cv.getContext("2d");
+let W,H,nodes=[],mouse={x:-999,y:-999};
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function size(){
+  const d=devicePixelRatio||1; W=innerWidth; H=innerHeight;
+  cv.width=W*d; cv.height=H*d; cx.setTransform(d,0,0,d,0,0);
+  const n=Math.min(90,Math.floor(W*H/16000));
+  nodes=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.6+.8}));
+}
+addEventListener("resize",size); size();
+addEventListener("mousemove",e=>{mouse.x=e.clientX;mouse.y=e.clientY});
+addEventListener("mouseleave",()=>{mouse.x=mouse.y=-999});
+function draw(){
+  cx.clearRect(0,0,W,H);
+  for(const p of nodes){
+    if(!reduce){p.x+=p.vx;p.y+=p.vy;}
+    if(p.x<0||p.x>W)p.vx*=-1; if(p.y<0||p.y>H)p.vy*=-1;
+    const dm=Math.hypot(p.x-mouse.x,p.y-mouse.y);
+    if(dm<160){p.x+=(mouse.x-p.x)*.004;p.y+=(mouse.y-p.y)*.004;}
+  }
+  for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
+    const a=nodes[i],b=nodes[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+    if(d<120){cx.strokeStyle=`rgba(110,168,254,${(1-d/120)*.18})`;cx.lineWidth=1;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke();}
+  }
+  for(const p of nodes){
+    const dm=Math.hypot(p.x-mouse.x,p.y-mouse.y);
+    if(dm<180){cx.strokeStyle=`rgba(224,122,79,${(1-dm/180)*.6})`;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(mouse.x,mouse.y);cx.stroke();}
+    cx.fillStyle=dm<180?"#e07a4f":"rgba(232,234,240,.5)";
+    cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();
+  }
+  requestAnimationFrame(draw);
+}
+draw();
+
+/* ---------- card glow ---------- */
+document.querySelectorAll(".card").forEach(c=>c.addEventListener("mousemove",e=>{
+  const r=c.getBoundingClientRect();
+  c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px");
+}));
+
+/* ---------- topics ---------- */
+const topics={
+  "Agents IA":"Ce que les agents changent dans les organisations : delivery, structure des équipes, coût d'usage, tests.",
+  "Stratégie Data & IA":"Plus de 10 ans d'expérience en stratégie Data & IA, product management et économie de plateforme.",
+  "Product management":"Comment prioriser quand un prototype d'agent se construit en deux semaines, et quelle place pour le PM.",
+  "Organisation":"Wardley Maps pour l'évaluation stratégique, Team Topologies pour structurer les équipes.",
+  "Formation":"Je conçois et j'anime des formations sur l'IA générative pour des équipes en entreprise.",
+  "Prototypes":"Des prototypes publiés sur ce GitHub, comme linkedin-agent."
+};
+const chips=document.getElementById("chips"), explain=document.getElementById("explain");
+Object.keys(topics).forEach(k=>{
+  const b=document.createElement("button"); b.className="chip"; b.textContent=k;
+  b.onclick=()=>{document.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));b.classList.add("on");explain.textContent=topics[k];};
+  chips.appendChild(b);
+});
+
+/* ---------- terminal ---------- */
+const body=document.getElementById("termBody"), input=document.getElementById("termInput"), line=input.parentElement;
+const cmds={
+  help:()=>"Commandes : whoami · projets · sujets · ecrits · contact · clear",
+  whoami:()=>"Nicolas Suchaud, WEnvision.\nPlus de 10 ans en stratégie Data & IA, product management et économie de plateforme.\nJe forme aussi les équipes à l'IA générative.",
+  projets:()=>'• <a href="https://github.com/nsuchaud/linkedin-agent">linkedin-agent</a>  d\'une URL à un post LinkedIn',
+  sujets:()=>Object.keys(topics).map(t=>"• "+t).join("\n"),
+  ecrits:()=>'• <a href="https://www.wenvision.com">wenvision.com</a>\n• <a href="https://nsuchaud.medium.com">nsuchaud.medium.com</a>\n• <a href="https://www.linkedin.com/in/nsuchaud">LinkedIn</a>, newsletter « Hors Bruit »',
+  contact:()=>'Le plus simple : un message sur <a href="https://www.linkedin.com/in/nsuchaud">LinkedIn</a>.',
+  sudo:()=>"Bien essayé 😄",
+};
+const hist=[]; let hi=0;
+function print(html,cls="out"){const d=document.createElement("div");d.className=cls;d.innerHTML=html;body.insertBefore(d,line);body.scrollTop=body.scrollHeight;}
+input.addEventListener("keydown",e=>{
+  if(e.key==="Enter"){
+    const v=input.value.trim(); input.value="";
+    if(!v)return; hist.push(v); hi=hist.length;
+    print(v.replace(/</g,"&lt;"),"cmd");
+    const k=v.toLowerCase().split(" ")[0];
+    if(k==="clear"){body.querySelectorAll(".out,.cmd").forEach(n=>n.remove());return;}
+    print(cmds[k]?cmds[k]():`Commande inconnue : ${k.replace(/</g,"&lt;")}. Tapez help.`);
+  } else if(e.key==="ArrowUp"&&hi>0){input.value=hist[--hi];e.preventDefault();}
+  else if(e.key==="ArrowDown"){hi=Math.min(hist.length,hi+1);input.value=hist[hi]||"";}
+});
+document.getElementById("term").addEventListener("click",()=>input.focus());
+
+/* ---------- reveal on scroll ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.15});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
