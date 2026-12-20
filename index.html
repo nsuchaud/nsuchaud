@@ -56,6 +56,11 @@
   .explain{margin-top:20px;min-height:3.2em;color:var(--muted);font-size:16px;max-width:680px}
 
   /* writing */
+  .posts{list-style:none;padding:0;margin:0 0 28px}
+  .posts li{border-bottom:1px solid var(--line)}
+  .posts a{display:flex;justify-content:space-between;gap:18px;padding:14px 0;text-decoration:none;color:var(--text)}
+  .posts a:hover{color:var(--accent)}
+  .posts time{color:var(--muted);font-size:13px;white-space:nowrap}
   .writing{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
   .writing a{display:block;padding:22px;border-left:2px solid var(--line);text-decoration:none;transition:.2s}
   .writing a:hover{border-left-color:var(--accent);background:rgba(224,122,79,.05)}
@@ -176,6 +181,13 @@
 
   <section id="ecrits" class="reveal">
     <h2>J'écris</h2>
+    <ul class="posts">
+      <li><a href="https://www.wenvision.com/fr/articles/tokenomics-impact-reel-de-lia-sur-le-pl"><span>Tokenomics : l'impact réel de l'IA sur le P&L</span><time>14 déc. 2026</time></a></li>
+      <li><a href="https://www.wenvision.com/fr/articles/un-pm-pour-40-developpeurs-structure-squad-delivery-agentique"><span>Un PM pour 40 développeurs : quelle structure de squad pour le delivery agentique ?</span><time>10 déc. 2026</time></a></li>
+      <li><a href="https://www.wenvision.com/fr/articles/forward-deployed-product-manager-qui-decide-ce-qui-revient-au-produit"><span>Le product trio a fait le logiciel. Le forward deployed PM accélère l'IA en entreprise</span><time>5 nov. 2026</time></a></li>
+      <li><a href="https://www.wenvision.com/fr/articles/ou-en-est-la-consommation-de-vos-agents-ia"><span>Agents IA : où en est vraiment la consommation de vos agents ?</span><time>26 oct. 2026</time></a></li>
+      <li><a href="https://www.wenvision.com/fr/articles/la-fin-de-valeur-faisabilite-pourquoi-la-matrice-produit-ne-sait-plus-prioriser-lia"><span>La fin de Valeur × Faisabilité : pourquoi la matrice produit ne sait plus prioriser l'IA</span><time>22 oct. 2026</time></a></li>
+    </ul>
     <div class="writing">
       <a href="https://www.wenvision.com"><strong>wenvision.com</strong><span>Agents IA, produit et organisation, en français</span></a>
       <a href="https://nsuchaud.medium.com"><strong>Medium</strong><span>Product management et agents GenAI, surtout en anglais</span></a>
@@ -254,7 +266,7 @@ document.querySelectorAll(".card").forEach(c=>c.addEventListener("mousemove",e=>
 
 /* ---------- topics ---------- */
 const topics={
-  "Agents IA":"Ce que les agents changent dans les organisations : delivery, structure des équipes, coût d'usage, tests.",
+  "Agents IA":"Ce que les agents changent dans les organisations : delivery, structure des équipes, coût d'usage et tokenomics, tests.",
   "Stratégie Data & IA":"Plus de 10 ans d'expérience en stratégie Data & IA, product management et économie de plateforme.",
   "Product management":"Comment prioriser quand un prototype d'agent se construit en deux semaines, et quelle place pour le PM.",
   "Organisation":"Wardley Maps pour l'évaluation stratégique, Team Topologies pour structurer les équipes.",
@@ -275,7 +287,7 @@ const cmds={
   whoami:()=>"Nicolas Suchaud, WEnvision.\nPlus de 10 ans en stratégie Data & IA, product management et économie de plateforme.\nJe forme aussi les équipes à l'IA générative.",
   projets:()=>'• <a href="https://github.com/nsuchaud/linkedin-agent">linkedin-agent</a>  d\'une URL à un post LinkedIn',
   sujets:()=>Object.keys(topics).map(t=>"• "+t).join("\n"),
-  ecrits:()=>'• <a href="https://www.wenvision.com">wenvision.com</a>\n• <a href="https://nsuchaud.medium.com">nsuchaud.medium.com</a>\n• <a href="https://www.linkedin.com/in/nsuchaud">LinkedIn</a>, newsletter « Hors Bruit »',
+  ecrits:()=>'Derniers articles :\n• <a href="https://www.wenvision.com/fr/articles/tokenomics-impact-reel-de-lia-sur-le-pl">Tokenomics : l\'impact réel de l\'IA sur le P&L</a>\n• <a href="https://www.wenvision.com/fr/articles/un-pm-pour-40-developpeurs-structure-squad-delivery-agentique">Un PM pour 40 développeurs : quelle structure de squad pour le delivery agentique ?</a>\n• <a href="https://www.wenvision.com/fr/articles/forward-deployed-product-manager-qui-decide-ce-qui-revient-au-produit">Le product trio a fait le logiciel. Le forward deployed PM accélère l\'IA en entreprise</a>\n\n• <a href="https://www.wenvision.com">wenvision.com</a>\n• <a href="https://nsuchaud.medium.com">nsuchaud.medium.com</a>\n• <a href="https://www.linkedin.com/in/nsuchaud">LinkedIn</a>, newsletter « Hors Bruit »',
   contact:()=>'Le plus simple : un message sur <a href="https://www.linkedin.com/in/nsuchaud">LinkedIn</a>.',
   sudo:()=>"Bien essayé 😄",
 };
